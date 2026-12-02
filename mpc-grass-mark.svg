@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Outside Audio logo mark - CANONICAL (2026-08). Four quadratic blades in a
+     22x26 box with 1.8px round-cap strokes: the exact geometry drawn by
+     drawGrassMark() in the PocketSequencer / RolyPoly / HarmonicFX headers,
+     where clicking it opens the theme menu. Line-work, sage, never filled,
+     never stretched. Swap the stroke for a plugin theme's silk colour when
+     placing it on a themed chassis. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 26 30" fill="none"
+     stroke="#A3B184" stroke-width="1.8"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 11 26 Q 9 11.7 1.76 7.28"/>
+  <path d="M 11 26 Q 10 9.88 7.92 0"/>
+  <path d="M 11 26 Q 12 8.84 13.64 1.56"/>
+  <path d="M 11 26 Q 13 13 20.9 8.32"/>
+</svg>
