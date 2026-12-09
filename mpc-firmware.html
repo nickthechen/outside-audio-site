@@ -4,6 +4,7 @@
   <h2 id="mpc-heading">MPC firmware</h2>
   <p class="mpc-intro">A new way to play your MPC Sample. Build a chord world with Orbit, or turn your own sounds into a scratch instrument with SLIP. Download a ZIP, copy the plugin folder, and make something.</p>
   <div class="mpc-compat"><strong>For MPC Sample running Melodee.</strong> These are instrument plugins, not firmware replacements. They require <a class="mpc-link" href="https://github.com/keremimo/melodee-sample#readme">Melodee</a> and do not load in stock MPC Sample’s Knob FX. No firmware or boot files are included.</div>
+  <p class="mpc-start-link"><a class="mpc-link" href="#mpc-install">New to Melodee? Read the complete install guide</a></p>
   <div class="mpc-grid">
    <article class="mpc-card" aria-labelledby="orbit-title">
     <div class="mpc-art" role="img" aria-label="Orbit schematic: chord tones orbiting a central note">
@@ -28,17 +29,78 @@
     </div>
    </article>
   </div>
-  <div class="mpc-guide" id="mpc-install">
-   <p class="mpc-eyebrow">From download to first sound</p><h3>Install on your SD card</h3>
-   <ol>
-    <li><strong>Start with Melodee installed.</strong> If you’re new to Melodee, follow its <a class="mpc-link" href="https://github.com/keremimo/melodee-sample/blob/main/docs/QUICKSTART.md">official quickstart</a> for compatible firmware and setup. These ZIPs add instruments to an existing installation.</li>
-    <li><strong>Download and unzip.</strong> Each ZIP contains a folder called <code>Unbranded - VST - Orbit</code> or <code>Unbranded - VST - SLIP</code>, plus instructions and source. Keep the plugin folder’s name and contents intact.</li>
-    <li><strong>Connect the card.</strong> Enable SD Card Access on your MPC, or use a card reader. For an update, move the old plugin folder to <code>Melodee/Plugin Backups</code> first.</li>
-    <li><strong>Copy the complete plugin folder</strong> into <code>Melodee/Plugins</code> at the card root. Copy the folder, not just its <code>.so</code> file. No boot files need replacing.</li>
-    <li><strong>Safely eject, exit SD Card Access, and open Melodee.</strong> Create or select a Plugin track, choose Orbit or SLIP from the plugin picker, and open its PANEL. If replacing an already loaded version, reopen the instrument.</li>
-    <li><strong>Play and save.</strong> Use the quick starts below, then save a Melodee project to retain settings. SLIP references WAVs on your card; keep them at the same relative paths.</li>
-   </ol>
-  </div>
+  <section class="mpc-guide" id="mpc-install" aria-labelledby="mpc-install-title">
+   <p class="mpc-eyebrow">Complete installation guide</p>
+   <h3 id="mpc-install-title">From stock MPC Sample to SLIP &amp; Orbit</h3>
+   <p>Three stages: compatible Akai firmware, Melodee on your card, then Outside Audio instruments. You’ll need an MPC Sample, a microSD card, a computer and USB-C cable or card reader. Already running Melodee? <a class="mpc-link" href="#mpc-install-plugins">Skip to the plugins</a>.</p>
+   <p class="mpc-guide-note"><strong>What’s open source?</strong> Akai’s stock update enables developer features; it is not an open-source replacement OS. <a class="mpc-link" href="https://github.com/keremimo/melodee-sample">Melodee</a> is the open-source groovebox that runs in place of the stock app from your SD card. SLIP and Orbit run inside Melodee.</p>
+   <nav class="mpc-guide-nav" aria-label="Installation stages"><a href="#mpc-install-akai">Akai setup</a><a href="#mpc-install-melodee">Install Melodee</a><a href="#mpc-install-plugins">Install plugins</a><a href="#mpc-install-help">Troubleshooting</a></nav>
+
+   <section id="mpc-install-akai" class="mpc-install-stage" aria-labelledby="mpc-akai-title">
+    <h4 id="mpc-akai-title">1. Prepare MPC Sample’s stock firmware</h4>
+    <p><strong>Check the exact version first.</strong> As checked on December 8, 2026, Melodee documents support for Akai firmware <code>1.3.0.12</code>, <code>1.4.0.7</code> and <code>1.4.0.8</code>. On another version, stop and check the current <a class="mpc-link" href="https://github.com/keremimo/melodee-sample/releases/latest">Melodee release requirements</a>. Don’t assume every version labelled “1.4” or any newer update is supported.</p>
+    <ol>
+     <li><strong>Back up your card and projects.</strong> If your firmware already matches Melodee’s requirements, skip the firmware update. On 1.4, continue to Developer Mode below.</li>
+     <li><strong>If you need an update, use Akai’s official tools.</strong> Get the MPC Sample Updater from <a class="mpc-link" href="https://www.akaipro.com/downloads-and-support/downloads/">Akai Downloads</a> and confirm the offered version is compatible with Melodee before proceeding. Use the MPC Sample updater, not an updater for another MPC model.</li>
+     <li><strong>Enter update mode.</strong> Power on the MPC Sample while holding <strong>CHOP + MUTE + SAMPLE SELECT</strong>. Connect USB-C to the computer, open the updater and follow its instructions. Keep power and USB connected until it finishes. Recheck the installed version afterward.</li>
+     <li><strong>Enable Developer Mode on firmware 1.4.</strong> In the stock app, hold <strong>SHIFT</strong> and press <strong>Pad 8 — MIDI CONFIG</strong>. Scroll with the encoder to <strong>Dev Enhancements (Beta)</strong>, read the device’s notice and press <strong>B3 (OK)</strong> to enter. Enable <strong>Developer Mode</strong> and acknowledge its notice.</li>
+    </ol>
+    <p>Custom Plug-In Support is a separate setting for stock-app Knob FX. Turning it on alone does not host SLIP or Orbit; these instruments need Melodee. Developer Mode also exposes developer access over USB, so use it on your own trusted setup.</p>
+    <p class="mpc-file">Official references: <a class="mpc-link" href="https://inmusicsupport.freshdesk.com/en/support/solutions/articles/69000877649-mpc-sample-firmware-update">Akai firmware update procedure</a> · <a class="mpc-link" href="https://support.akaipro.com/en/support/solutions/articles/69000885361-mpc-sample-1-4-dev-enhancements-beta-frequently-asked-questions">Dev Enhancements and menu controls</a>.</p>
+   </section>
+
+   <section id="mpc-install-melodee" class="mpc-install-stage" aria-labelledby="mpc-melodee-title">
+    <h4 id="mpc-melodee-title">2. Install Melodee on the microSD card</h4>
+    <ol>
+     <li><strong>Download the release ZIP</strong> named <code>Melodee-MPC-Sample-&lt;version&gt;.zip</code> from <a class="mpc-link" href="https://github.com/keremimo/melodee-sample/releases/latest">Melodee Releases</a>. Choose the MPC Sample release asset, not GitHub’s “Source code” ZIP or Melodee for another device.</li>
+     <li><strong>Unzip it on your computer.</strong> Back up any existing <code>autorun</code> folder and <code>autorun.sh</code> before replacing them. If you use SampleBoot or another launcher, follow the release’s launcher instructions instead of overwriting its setup.</li>
+     <li><strong>Copy both boot items to the card’s top level:</strong> the complete <code>autorun</code> folder and <code>autorun.sh</code>. Keep their internal names and contents unchanged. They must not sit inside the downloaded ZIP’s enclosing folder.</li>
+     <li><strong>Safely eject and boot.</strong> Put the card in MPC Sample and switch it on. The stock app starts first. On 1.4, answer <strong>Yes</strong> when asked to run the card’s autorun script. Melodee should then open.</li>
+    </ol>
+    <p>Melodee starts from the card; this step does not flash over Akai’s installed firmware. To return to stock startup later, back up and remove Melodee’s two boot items from the card.</p>
+    <p class="mpc-file">Follow the <a class="mpc-link" href="https://github.com/keremimo/melodee-sample/blob/main/docs/QUICKSTART.md#1-install">official Melodee installation guide</a> if the release instructions change.</p>
+   </section>
+
+   <section id="mpc-install-plugins" class="mpc-install-stage" aria-labelledby="mpc-plugins-title">
+    <h4 id="mpc-plugins-title">3. Add SLIP and Orbit</h4>
+    <ol>
+     <li><strong>Download either plugin ZIP above and unzip it.</strong> You’ll find <code>Unbranded - VST - SLIP</code> or <code>Unbranded - VST - Orbit</code>, plus instructions and source. You do not need to compile anything.</li>
+     <li><strong>Open the card on your computer.</strong> Use a card reader or SD Card Access. Create <code>Melodee/Plugins</code> if it is missing. For an update, move the previous plugin folder into <code>Melodee/Plugin Backups</code> first.</li>
+     <li><strong>Copy each complete plugin folder into <code>Melodee/Plugins</code>.</strong> Keep the original folder names, <code>plugin.json</code>, <code>VST</code> and other files together. Don’t copy only the <code>.so</code>, replace the whole Plugins folder, or put these instruments in the stock app’s Knob FX folder.</li>
+     <li><strong>Eject safely, leave SD Card Access and open Melodee.</strong> Select an empty track with <strong>PAD BANK + pad</strong>, choose <strong>Plugin</strong>, then select SLIP or Orbit. On an existing plugin track, <strong>SAMPLE SELECT</strong> opens the plugin picker. Open <strong>PANEL</strong> for the instrument’s own controls.</li>
+     <li><strong>Make a sound and save your project.</strong> Orbit’s Block articulation plays a chord from a pad. SLIP’s public download starts empty: briefly click its encoder without SHIFT, select a WAV, hit the target pad and click to load. Set the host fader to Mod Wheel / CC1 for scratching or Fader Strum; see the quick starts below.</li>
+    </ol>
+    <details class="mpc-card-tree"><summary>Check your card layout</summary><pre aria-label="Expected SD card folder layout">SD card root/
+  autorun.sh
+  autorun/
+    autorun.sh
+    melodee/
+  Melodee/
+    Plugins/
+      Unbranded - VST - SLIP/
+        plugin.json
+        VST/
+        …other included files
+      Unbranded - VST - Orbit/
+        plugin.json
+        VST/
+        …other included files</pre></details>
+    <p>Keep your own SLIP WAVs on the card at stable paths: they are referenced by the project, not embedded in it. The public download contains no vocal library or fallback tones.</p>
+    <p class="mpc-file">Alternative after Melodee is running: connect USB-C, open <code>http://melodee.local</code>, and use Device → Plug-ins to upload a plugin ZIP and press Install. See <a class="mpc-link" href="https://github.com/keremimo/melodee-sample/blob/main/docs/guide/plug-ins.md">Melodee’s plugin guide</a>.</p>
+   </section>
+
+   <section id="mpc-install-help" class="mpc-install-stage" aria-labelledby="mpc-help-title">
+    <h4 id="mpc-help-title">If something doesn’t show up</h4>
+    <dl class="mpc-troubleshoot">
+     <dt>The stock app starts, but Melodee never opens</dt><dd>Recheck the exact Akai firmware version, Developer Mode on 1.4, both boot items at the card root, and the autorun confirmation. Follow the matching release’s instructions; don’t edit the boot scripts to force an unsupported version.</dd>
+     <dt>SLIP or Orbit is missing from the picker</dt><dd>Check the folder tree above, avoid an extra enclosing ZIP folder, and reopen the picker or restart Melodee after copying. These are Melodee instruments, not stock Knob FX.</dd>
+     <dt>SLIP is silent</dt><dd>The website version is empty by design. Load your own WAV into a pad first. Use Auto Grab or Free Play for normal pad playback; Hold Scratch needs fader motion.</dd>
+     <dt>Orbit is silent in Fader Strum</dt><dd>The pad selects the chord; the CC1 fader plays it. Try Block articulation to check audio first, then enable and pin Mod Wheel as the fader target.</dd>
+    </dl>
+   </section>
+   <p class="mpc-file">Guide checked December 8, 2026 against Akai’s update/developer documentation and Melodee’s release, quickstart and plugin guides. Recheck upstream compatibility before installing a later firmware release.</p>
+  </section>
+
   <div class="mpc-help">
    <details open><summary>First sound: Orbit</summary><p>Start with a block-chord preset and play a pad. For the 16 progression slots, use a chromatic pad layout, set Pad Base MIDI to its first note (default 36), and choose Key, Scale and Chord Style.</p><p>For fader playing, select <strong>Fader Harp</strong> or <strong>Fader Strum</strong>, set Melodee’s fader to <strong>Mod Wheel / CC1</strong>, pin and enable it, then select a chord with a pad and sweep. In Fader Strum, pads select the chord; the fader sounds the notes.</p></details>
    <details open><summary>First sound: SLIP</summary><p>From SLIP’s PANEL, briefly click the encoder <strong>without SHIFT</strong>. Choose a sample-folder shortcut or browse SD CARD. Click folders to open; the visible Up and SD Card rows take you back.</p><p>Hit the target pad, select a WAV and click to load. Hit another pad to target it immediately without losing your place. Set Melodee’s fader to <strong>Mod Wheel / CC1</strong>, pin and enable it; hold the loaded pad and sweep to scratch.</p><p>New in 1.3: the Scratch Tracking page adds <strong>Scratch Lead</strong> (default 60%). Increase it for earlier response; lower it for less prediction. <strong>Drag</strong> controls smoothing. Your pad mapping, browser and grab modes are preserved.</p><p>WAV only: mono/stereo, 8–192 kHz, PCM 8/16/24/32-bit or float32. Up to 32 MiB per file; the first 10 seconds are used. Empty slots are silent.</p></details>
